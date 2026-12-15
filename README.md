@@ -1,3 +1,29 @@
+> **이 저장소는** 6인 팀 캡스톤 프로젝트(2026.03 ~ 2026.06, HP Printing Korea 멘토링)의 사본입니다. 팀 원본: [Rackhel/CMYK-GraySpot-Detection](https://github.com/Rackhel/CMYK-GraySpot-Detection)
+
+## 내가 맡은 부분 (함하빈 · 모델 평가와 리포트)
+
+- **평가 파이프라인** : 정확도·Macro F1·MAE 지표, 혼동행렬, 오분류 샘플 추출
+- **HTML 리포트 자동 생성** : Plotly 기반 평가 대시보드
+- **단위 테스트** : 평가 모듈 테스트 37개 (pytest)
+- **임베딩 시각화** : t-SNE·UMAP으로 결함 단계별 분리 상태 점검
+
+주요 커밋: [평가·리포트 모듈 (7ce53fc)](https://github.com/hamhabin/CMYK-GraySpot-Detection-memory/commit/7ce53fc6de4c0288bdec75992abbc76c049e7131) · [임베딩 시각화 (d7f26cc)](https://github.com/hamhabin/CMYK-GraySpot-Detection-memory/commit/d7f26cc)<br>
+이후 팀 리팩터링으로 파일이 나뉘어 현재 구조는 위 커밋과 다릅니다.
+
+### 최종 모델 성능 (테스트셋, 채널당 235장)
+
+| 채널 | 정확도 | MAE |
+|---|---|---|
+| M | 86.8% | 0.21 |
+| C | 83.4% | 0.23 |
+| K | 76.6% | 0.39 |
+| Y | 74.5% | 0.37 |
+
+출처: `outputs/checkpoints/phase2_summary_v1.json`<br>
+`outputs/reports/`의 93~96% 수치는 학습 이미지가 포함된 전체 라벨 데이터로 잰 값이라, 실제 성능은 위 표를 기준으로 봐 주세요.
+
+---
+
 # CMYK Printer Grayspot Detection Pipeline
 
 [![CI Pipeline](https://github.com/Rackhel/CMYK_MAIN/actions/workflows/ci.yml/badge.svg)](https://github.com/Rackhel/CMYK_MAIN/actions/workflows/ci.yml)
